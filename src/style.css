@@ -1,0 +1,77 @@
+@import url('https://rsms.me/inter/inter.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --surface: 248 250 252;
+  --surface-elevated: 255 255 255;
+  --surface-muted: 226 232 240;
+  --text-primary: 15 23 42;
+  --text-secondary: 51 65 85;
+  --text-subtle: 100 116 139;
+  --brand: 99 102 241;
+  --brand-soft: 199 210 254;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --surface: 15 23 42;
+  --surface-elevated: 30 41 59;
+  --surface-muted: 51 65 85;
+  --text-primary: 248 250 252;
+  --text-secondary: 203 213 225;
+  --text-subtle: 148 163 184;
+  --brand: 129 140 248;
+  --brand-soft: 67 56 202;
+}
+
+* {
+  @apply selection:bg-brand/20 selection:text-brand;
+}
+
+body {
+  @apply bg-surface text-text antialiased min-h-screen font-sans;
+}
+
+#app {
+  @apply min-h-screen bg-surface;
+}
+
+.glass-panel {
+  @apply border border-white/10 bg-surface-elevated/90 backdrop-blur-xl shadow-raised;
+}
+
+.scrollbar-muted {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--brand) / 0.4) transparent;
+}
+
+.scrollbar-muted::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-muted::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-muted::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--brand) / 0.4);
+  border-radius: 999px;
+}
+
+.tag-chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium text-text-secondary bg-surface-muted/40 border border-white/5;
+}
+
+.section-heading {
+  @apply text-sm font-semibold uppercase tracking-[0.3em] text-text-subtle;
+}
